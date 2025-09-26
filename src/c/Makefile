@@ -9,7 +9,7 @@ EXE=bot_exec
 JAVA=/usr/bin/java -jar
 TOKNT=${HOME}/Downloads/toknt.jar
 
-all: dirs $(EXE) randy siamese_hedgehog
+all: dirs $(EXE) randy siamese_hedgehog agressive
 
 $(EXE): 
 	$(CC) $(cflags) $(BINDIR)/$(EXE) $(SRCDIR)/example_bot.c $(lflags) -I$(INCLUDEDIR)
@@ -20,6 +20,9 @@ randy:
 siamese_hedgehog:
 	$(CC) $(cflags) $(BINDIR)/siamese_hedgehog $(SRCDIR)/siamese_hedgehog.c $(lflags) -I$(INCLUDEDIR)
 
+agressive:
+	$(CC) $(cflags) $(BINDIR)/agressive $(SRCDIR)/agressive.c $(lflags) -I$(INCLUDEDIR)
+
 dirs:
 	@mkdir -p $(BINDIR)
 
@@ -27,6 +30,7 @@ tokens:
 	@$(JAVA) $(TOKNT) $(SRCDIR)/example_bot.c
 	@$(JAVA) $(TOKNT) $(SRCDIR)/randy.c
 	@$(JAVA) $(TOKNT) $(SRCDIR)/siamese_hedgehog.c
+	@$(JAVA) $(TOKNT) $(SRCDIR)/agressive.c
 
 clean:
 	@rm -f $(BINDIR)/*
