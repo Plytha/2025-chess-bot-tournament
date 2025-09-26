@@ -1,19 +1,28 @@
 CC=gcc
-cflags=-std=c23 -O3 -o
+cflags=-std=c2x -O3 -o
 lflags=-Llibs -lchess -lm
 SRCDIR=src
 INCLUDEDIR=include
 BINDIR=bin
 EXE=bot_exec
 
-all: dirs $(EXE)
+JAVA=/usr/bin/java -jar
+TOKNT=${HOME}/Downloads/toknt.jar
+
+all: dirs $(EXE) randy
 
 $(EXE): 
 	$(CC) $(cflags) $(BINDIR)/$(EXE) $(SRCDIR)/example_bot.c $(lflags) -I$(INCLUDEDIR)
 
+randy:
+	$(CC) $(cflags) $(BINDIR)/randy $(SRCDIR)/randy.c $(lflags) -I$(INCLUDEDIR)
+
 dirs:
 	@mkdir -p $(BINDIR)
 
+tokens:
+	@$(JAVA) $(TOKNT) $(SRCDIR)/example_bot.c
+
 clean:
-	@rm $(BINDIR)/$(EXE)
+	@rm -f $(BINDIR)/*
 	@rmdir $(BINDIR)
