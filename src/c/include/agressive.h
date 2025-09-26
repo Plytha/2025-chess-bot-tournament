@@ -12,7 +12,3 @@ const int king_cost = 100;
 
 
 #endif
-
-
-
-
