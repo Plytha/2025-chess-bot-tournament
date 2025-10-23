@@ -4,14 +4,17 @@
 
 #pragma once
 
+#include <stddef.h>
 #include <stdbool.h>
 #include "bitboard.h"
 
 //! For Windows(MSVC) compatibility
-#if defined(_MSC_VER)
-    #define DLLEXPORT __declspec(dllexport)
-#else
-    #define DLLEXPORT
+#ifndef DLLEXPORT
+    #if defined(_MSC_VER)
+        #define DLLEXPORT __declspec(dllexport)
+    #else
+        #define DLLEXPORT
+    #endif
 #endif
 
 //! Player color
@@ -81,6 +84,16 @@ Caller must free array
 \return A pointer to the start of an array of moves
 */
 DLLEXPORT Move *chess_get_legal_moves(Board *board, int *len);
+
+//! Returns legal moves
+/*!
+If the array is smaller than available legal moves then writing will stop at array boundary but this won't affect the return value.
+\param board The board to get legal moves on
+\param moves Target array moves are written to
+\param maxlen_moves The size of the passed moves array
+\return The number of legal moves
+*/
+DLLEXPORT int chess_get_legal_moves_inplace(Board *board, Move *moves, size_t maxlen_moves);
 
 //! Returns whether it is white's turn or not
 /*!
@@ -251,6 +264,21 @@ This method will block until the opponent's turn has passed.
 */
 DLLEXPORT void chess_done();
 
+//! Generates a board from a FEN string
+/*!
+Caller must free the board with free_board
+\sa chess_free_board()
+\param fen A FEN string to generate the board from.
+\return The generated board
+*/
+DLLEXPORT Board* chess_board_from_fen(const char *fen);
+
+//! Get algebraic notation string for chess move
+/*!
+\param buffer The output buffer, should hold at least 7 bytes.
+\param move The move.
+*/
+DLLEXPORT void chess_dump_move(char *buffer, Move move);
 
 ///// TIME MANAGEMENT /////
 
